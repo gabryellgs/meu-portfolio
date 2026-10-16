@@ -129,17 +129,6 @@ export const projects = [
     badge: 'Mobile'
   },
   {
-    name: 'Site Hemolab',
-    desc: 'Plataforma institucional para serviços laboratoriais com templates reutilizáveis e arquivos estáticos.',
-    techs: ['Python', 'Django', 'HTML/CSS', 'Bootstrap'],
-    url: 'https://github.com/gabryellgs/site-hemolab',
-    icon: () => (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-      </svg>
-    )
-  },
-  {
     name: 'Personal Library',
     desc: 'Full Stack para organizar livros em "Desejo Ler", "Lendo" e "Concluído". Django + React.',
     techs: ['Django', 'React', 'REST API', 'SQLite'],
@@ -222,7 +211,7 @@ export const contacts = [
     icon: () => <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>,
   },
   {
-    label: 'E-mail', handle: 'gabryelldasilva7', url: 'mailto:gabryelldasilva7@gmail.com',
+    label: 'E-mail', handle: 'devgabryellgoncalves', url: 'mailto:devgabryellgoncalves@gmail.com',
     icon: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 8l10 6 10-6"/></svg>,
   },
 ]
