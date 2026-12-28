@@ -21,8 +21,9 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ── Logo mark — top left ── */}
-      <a href="#inicio" className="nav-logo-link" aria-label="Início" onClick={close}>
+      <div className="navbar">
+        {/* ── Logo mark — top left ── */}
+        <a href="#inicio" className="nav-logo-link" aria-label="Início" onClick={close}>
         <svg width="34" height="34" viewBox="0 0 200 200" fill="none">
           <path
             d="M 155 40 L 45 40 L 45 165 L 155 165 L 155 105 L 100 105"
@@ -77,6 +78,7 @@ export default function Navbar() {
 
 
         </div>
+      </div>
       </div>
     </>
   );

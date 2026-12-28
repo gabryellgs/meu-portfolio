@@ -1,54 +1,70 @@
-import { useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+
+gsap.registerPlugin(useGSAP);
 
 export default function Loader() {
-  const [phase, setPhase]       = useState('initial');
-  const [showRing, setShowRing] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const rootRef = useRef(null);
+  const goldRef = useRef(null);
+  const overlayRef = useRef(null);
 
-  useEffect(() => {
-    const t1 = setTimeout(() => setShowRing(true), 1900);
-    const t2 = setTimeout(() => setPhase('sliding'), 2800);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, []);
-
-  if (phase === 'done') return null;
-  const sliding = phase === 'sliding';
-
-  /*
-   * G geométrico com linhas retas — estilo "A" do anish7.me
-   * ViewBox 200×200, traçado a partir do topo-direito:
-   *
-   *  ┌──────┐   ← topo (155,40 → 45,40)
-   *  │           ← esquerda descendo (45,40 → 45,165)
-   *  │      ─┤  ← base + direita parcial + crossbar
-   *  └──────┘
-   *
-   * Path: M 155 40 L 45 40 L 45 165 L 155 165 L 155 105 L 100 105
-   * Comprimento total: 110+125+110+60+55 = 460 → dasharray 475
-   */
   const G_PATH  = 'M 155 40 L 45 40 L 45 165 L 155 165 L 155 105 L 100 105';
   const DASH    = '475px';
   const GOLD    = '#89CFF0';
   const GOLD2   = '#B2EBF2';
   const GOLD_DIM = 'rgba(137,207,240,0.25)';
 
+  useGSAP(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(root, { autoAlpha: 0, pointerEvents: 'none' });
+      return;
+    }
+
+    const paths = root.querySelectorAll('.loader-g-path');
+    const brackets = root.querySelectorAll('.loader-bracket');
+    const ring = root.querySelector('.loader-ring');
+    const axes = root.querySelectorAll('.loader-axis');
+    const dots = root.querySelectorAll('.loader-dot');
+    const name = root.querySelector('.loader-name');
+    const role = root.querySelector('.loader-role');
+
+    gsap.set(paths, { strokeDasharray: DASH, strokeDashoffset: DASH });
+    gsap.set([brackets, ring, axes, dots, name, role], { autoAlpha: 0 });
+
+    const timeline = gsap.timeline({ onComplete: () => setVisible(false) });
+    timeline
+      .to(brackets, { autoAlpha: 1, duration: 0.32, stagger: 0.05, ease: 'power2.out' }, 0)
+      .to(paths, { strokeDashoffset: 0, duration: 1.35, ease: 'power2.inOut' }, 0.08)
+      .to(ring, { autoAlpha: 1, duration: 0.4, ease: 'power1.out' }, 0.9)
+      .to(axes, { autoAlpha: 1, duration: 0.3, stagger: 0.06, ease: 'power1.out' }, 1.05)
+      .to(dots, { autoAlpha: 1, duration: 0.28, stagger: 0.08, ease: 'power1.out' }, 1.18)
+      .fromTo(name, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 1.02)
+      .fromTo(role, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 1.2)
+      .to(overlayRef.current, { yPercent: -100, duration: 0.78, ease: 'power3.inOut' }, 1.75)
+      .to(goldRef.current, { yPercent: -100, duration: 0.68, ease: 'power3.inOut' }, 1.85);
+  }, { scope: rootRef });
+
+  if (!visible) return null;
+
   return (
-    <>
+    <div ref={rootRef}>
       {/* Barra dourada atrás */}
-      <div style={{
+      <div ref={goldRef} style={{
         position: 'fixed', inset: 0, zIndex: 8999,
         background: GOLD,
-        transform: sliding ? 'translateY(-100%)' : 'translateY(0)',
-        transition: 'transform 0.75s cubic-bezier(0.76,0,0.24,1) 0.1s',
-      }} onTransitionEnd={() => { if (sliding) setPhase('done'); }} />
+      }} />
 
       {/* Overlay escuro com o logo */}
-      <div style={{
+      <div ref={overlayRef} style={{
         position: 'fixed', inset: 0, zIndex: 9000,
         background: '#08060A',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         flexDirection: 'column', gap: '1.5rem',
-        transform: sliding ? 'translateY(-100%)' : 'translateY(0)',
-        transition: 'transform 0.85s cubic-bezier(0.76,0,0.24,1)',
       }}>
 
         <svg width="240" height="240" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -84,9 +100,9 @@ export default function Loader() {
             'M 162 178 L 178 178 L 178 162',
           ].map((d, i) => (
             <path key={i} d={d}
+              className="loader-bracket"
               stroke="rgba(137,207,240,0.5)"
               strokeWidth="2" strokeLinecap="round" fill="none"
-              style={{ opacity: 0, animation: `g-fadeIn 0.4s ease ${i * 0.06}s forwards` }}
             />
           ))}
 
@@ -95,66 +111,61 @@ export default function Loader() {
             x="16" y="16" width="168" height="168" rx="4"
             stroke="rgba(137,207,240,0.12)" strokeWidth="1" strokeDasharray="4 7"
             fill="none"
-            style={{
-              opacity: showRing ? 1 : 0,
-              transition: 'opacity 0.6s ease',
-              transformOrigin: '100px 100px',
-              animation: showRing ? 'g-spin 30s linear infinite' : 'none',
-            }}
+            className="loader-ring"
           />
 
           {/* ── Halo forte ── */}
           <path d={G_PATH}
+            className="loader-g-path"
             stroke="rgba(137,207,240,0.18)"
             strokeWidth="16" strokeLinecap="square" strokeLinejoin="miter"
             fill="none" filter="url(#gold-glow-strong)"
-            style={{ strokeDasharray: DASH, strokeDashoffset: DASH, animation: `g-draw 1.7s cubic-bezier(0.65,0,0.35,1) 0.4s forwards` }}
           />
 
           {/* ── Blur médio ── */}
           <path d={G_PATH}
+            className="loader-g-path"
             stroke={GOLD_DIM}
             strokeWidth="9" strokeLinecap="square" strokeLinejoin="miter"
             fill="none" filter="url(#gold-glow)"
-            style={{ strokeDasharray: DASH, strokeDashoffset: DASH, animation: `g-draw 1.7s cubic-bezier(0.65,0,0.35,1) 0.4s forwards` }}
           />
 
           {/* ── G principal com gradiente ── */}
           <path d={G_PATH}
+            className="loader-g-path"
             stroke="url(#gold-grad)"
             strokeWidth="5.5" strokeLinecap="square" strokeLinejoin="miter"
             fill="none"
-            style={{ strokeDasharray: DASH, strokeDashoffset: DASH, animation: `g-draw 1.7s cubic-bezier(0.65,0,0.35,1) 0.4s forwards` }}
           />
 
           {/* ── Traço inner fino (detalhe) ── */}
           <path d={G_PATH}
+            className="loader-g-path"
             stroke="rgba(255,240,180,0.15)"
             strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter"
             fill="none"
-            style={{ strokeDasharray: DASH, strokeDashoffset: DASH, animation: `g-draw 1.7s cubic-bezier(0.65,0,0.35,1) 0.4s forwards` }}
           />
 
           {/* ── Dot no ponto de início (topo direito do G) ── */}
           <rect x="150" y="35" width="10" height="10" fill={GOLD2}
+            className="loader-dot"
             filter="url(#gold-glow)"
-            style={{ opacity: 0, animation: 'g-pop 0.4s ease 2.05s forwards', transformOrigin: '155px 40px' }}
           />
 
           {/* ── Dot na ponta do crossbar ── */}
           <rect x="95" y="100" width="10" height="10" fill={GOLD2}
+            className="loader-dot"
             filter="url(#gold-glow)"
-            style={{ opacity: 0, animation: 'g-pop 0.4s ease 2.2s forwards', transformOrigin: '100px 105px' }}
           />
 
           {/* ── Linhas de eixo horizontais (aparecem com ring) ── */}
           <line x1="16" y1="105" x2="38" y2="105"
+            className="loader-axis"
             stroke="rgba(137,207,240,0.2)" strokeWidth="1" strokeDasharray="3 4"
-            style={{ opacity: showRing ? 1 : 0, transition: 'opacity 0.5s ease 0.1s' }}
           />
           <line x1="162" y1="105" x2="184" y2="105"
+            className="loader-axis"
             stroke="rgba(137,207,240,0.2)" strokeWidth="1" strokeDasharray="3 4"
-            style={{ opacity: showRing ? 1 : 0, transition: 'opacity 0.5s ease 0.1s' }}
           />
         </svg>
 
@@ -164,27 +175,18 @@ export default function Loader() {
             fontFamily: "'Space Mono', monospace",
             fontSize: '0.72rem', letterSpacing: '0.35em',
             color: 'rgba(137,207,240,0.7)', textTransform: 'uppercase',
-            opacity: 0, animation: 'g-fadeIn 0.7s ease 1.7s forwards',
-          }}>
+          }} className="loader-name">
             Gabryell Gonçalves
           </p>
           <p style={{
             fontFamily: "'Space Mono', monospace",
             fontSize: '0.58rem', letterSpacing: '0.2em',
             color: 'rgba(137,207,240,0.35)', textTransform: 'uppercase',
-            opacity: 0, animation: 'g-fadeIn 0.7s ease 1.95s forwards',
-          }}>
+          }} className="loader-role">
             Full Stack Developer
           </p>
         </div>
-
-        <style>{`
-          @keyframes g-draw    { to { stroke-dashoffset: 0; } }
-          @keyframes g-pop     { 0%{opacity:0;transform:scale(0)} 60%{opacity:1;transform:scale(1.5)} 100%{opacity:1;transform:scale(1)} }
-          @keyframes g-fadeIn  { to { opacity: 1; } }
-          @keyframes g-spin    { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-        `}</style>
       </div>
-    </>
+    </div>
   );
 }

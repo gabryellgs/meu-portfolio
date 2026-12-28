@@ -116,20 +116,25 @@ export const projects = [
   },
   // ── Outros projetos ──
   {
-    name: 'Find App',
-    desc: 'App mobile de localização de serviços com autenticação JWT, API REST e banco de dados relacional.',
-    techs: ['React Native', 'Django', 'REST API', 'MySQL'],
-    url: 'https://github.com/gabryellgs/projeto-find',
+    name: 'Gym Workout API',
+    image: '/fotos/sistema-workout.jpg',
+    desc: 'API RESTful completa para gerenciamento de exercícios e treinos. Autenticação JWT, CRUD de exercícios, rotinas e histórico de treinos.',
+    techs: ['Java', 'Spring Boot', 'JWT', 'PostgreSQL'],
+    url: 'https://github.com/gabryellgs/gym-workout-api',
+    github: 'https://github.com/gabryellgs/gym-workout-api',
     icon: () => (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
-        <line x1="12" y1="18" x2="12.01" y2="18" />
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <path d="M9 12h6" />
+        <path d="M9 16h6" />
       </svg>
     ),
-    badge: 'Mobile'
+    badge: 'API'
   },
   {
     name: 'Personal Library',
+    image: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&h=900&fit=crop',
     desc: 'Full Stack para organizar livros em "Desejo Ler", "Lendo" e "Concluído". Django + React.',
     techs: ['Django', 'React', 'REST API', 'SQLite'],
     url: 'https://github.com/gabryellgs/Personal-Library',
@@ -142,6 +147,7 @@ export const projects = [
   },
   {
     name: 'Projeto Potplay',
+    image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&h=900&fit=crop',
     desc: 'Plataforma colaborativa de distribuição de jogos independentes com objetivos educacionais.',
     techs: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
     url: 'https://github.com/gabryellgs/Projeto-Potplay',
@@ -154,6 +160,7 @@ export const projects = [
   },
   {
     name: 'CS50 Journey',
+    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&h=900&fit=crop',
     desc: 'Soluções do CC50 (Harvard/Fundação Estudar) — algoritmos e estruturas de dados em C.',
     techs: ['C', 'Algoritmos', 'CS50', 'Harvard'],
     url: 'https://github.com/gabryellgs/cs50-journey',
@@ -211,7 +218,7 @@ export const contacts = [
     icon: () => <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>,
   },
   {
-    label: 'E-mail', handle: 'devgabryellgoncalves', url: 'mailto:devgabryellgoncalves@gmail.com',
+    label: 'E-mail', handle: 'devgabryellgoncalves@gmail.com', url: 'mailto:devgabryellgoncalves@gmail.com',
     icon: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 8l10 6 10-6"/></svg>,
   },
 ]

@@ -3,17 +3,26 @@ import { Reveal } from './Reveal.jsx';
 import { projects } from '../data/index.jsx';
 import ProjectModal from './ProjectModal.jsx';
 
+function ProjectTilt({ children, className = '' }) {
+  return (
+    <div className={`project-tilt-wrap ${className}`}>
+      {children}
+    </div>
+  );
+}
+
 /* ── Card com screenshot de fundo ── */
 function HeroCard({ p, onOpen }) {
   return (
-    <div
-      className="proj-hero-card"
-      id={`project-${p.name.toLowerCase().replace(/\s+/g, '-')}`}
-      onClick={() => onOpen(p)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={e => e.key === 'Enter' && onOpen(p)}
-    >
+    <ProjectTilt className="proj-grid-card">
+      <div
+        className="proj-hero-card"
+        id={`project-${p.name.toLowerCase().replace(/\s+/g, '-')}`}
+        onClick={() => onOpen(p)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={e => e.key === 'Enter' && onOpen(p)}
+      >
       {/* Background screenshot */}
       <div className="phc-bg">
         <img src={p.image} alt={`Preview ${p.name}`} className="phc-img" />
@@ -42,21 +51,27 @@ function HeroCard({ p, onOpen }) {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </ProjectTilt>
   );
 }
 
 /* ── Card padrão ── */
 function RegCard({ p, onOpen }) {
   return (
-    <div
-      className="proj-card"
-      id={`project-${p.name.toLowerCase().replace(/\s+/g, '-')}`}
-      onClick={() => onOpen(p)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={e => e.key === 'Enter' && onOpen(p)}
-    >
+    <ProjectTilt className="proj-grid-card">
+      <div
+        className="proj-card"
+        id={`project-${p.name.toLowerCase().replace(/\s+/g, '-')}`}
+        onClick={() => onOpen(p)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={e => e.key === 'Enter' && onOpen(p)}
+      >
+      <div className="proj-card-bg">
+        <img src={p.image} alt={`Preview ${p.name}`} loading="lazy" />
+      </div>
+      <div className="proj-card-image-overlay" />
       <div className="proj-card-deco" />
 
       <div className="proj-card-top">
@@ -80,7 +95,8 @@ function RegCard({ p, onOpen }) {
       <div className="proj-card-techs">
         {p.techs.map((t, j) => <span key={j} className="proj-tech">{t}</span>)}
       </div>
-    </div>
+      </div>
+    </ProjectTilt>
   );
 }
 
@@ -97,7 +113,7 @@ export default function Projects() {
   }
 
   return (
-    <section className="section" id="projetos">
+    <section className="section projects-section" id="projetos">
       <div className="container">
         <Reveal>
           <div className="sec-header">

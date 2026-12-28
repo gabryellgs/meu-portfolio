@@ -5,7 +5,7 @@ function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <a href="#inicio" className="footer-logo">
-              G<span>G</span>
+              <span>G</span>
             </a>
             <p className="footer-tagline">
               Desenvolvedor Full Stack especializado em criar ecossistemas digitais robustos, do hardware (IoT) ao mobile.
@@ -25,15 +25,15 @@ function Footer() {
           
           <div className="footer-info">
             <h4>Localização & Foco</h4>
-            <p style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '18px', height: '18px', flexShrink: 0, marginTop: '2px' }}>
+            <p className="footer-meta-item">
+              <svg className="footer-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
               Natal, Rio Grande do Norte - Brasil
             </p>
-            <p style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ width: '18px', height: '18px', flexShrink: 0, marginTop: '2px' }}>
+            <p className="footer-meta-item">
+              <svg className="footer-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
                 <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
               </svg>

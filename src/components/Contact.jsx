@@ -9,7 +9,6 @@ export default function Contact() {
           <div className="contact-wrap">
 
             {/* Big impact title — anish7.me style */}
-            <p className="sec-tag">gabryell@root:~$ ping -c 4 contato</p>
             <h2 className="contact-big-title">
               Vamos <span className="italic-serif">criar</span>
               <br/>
@@ -41,7 +40,7 @@ export default function Contact() {
             </div>
 
             <a
-              href="mailto:gabryelldasilva7@gmail.com"
+              href="mailto:devgabryellgoncalves@gmail.com"
               className="btn btn-primary"
               id="contact-cta"
               style={{ fontSize: '1rem', padding: '0.9rem 2.2rem' }}
