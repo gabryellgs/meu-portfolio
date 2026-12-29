@@ -1,5 +1,29 @@
+import { useEffect, useState } from 'react';
 import { CardStack } from './ui/card-stack';
 import { GlassBlogCard } from './ui/glass-blog-card-shadcnui';
+
+function useCardSize() {
+  const [size, setSize] = useState(() => {
+    if (typeof window === 'undefined') return { w: 480, h: 300 };
+    const vw = window.innerWidth;
+    if (vw < 420) return { w: Math.min(290, vw - 40), h: 200 };
+    if (vw < 640) return { w: Math.min(360, vw - 40), h: 240 };
+    if (vw < 900) return { w: 420, h: 270 };
+    return { w: 480, h: 300 };
+  });
+  useEffect(() => {
+    const onResize = () => {
+      const vw = window.innerWidth;
+      if (vw < 420) setSize({ w: Math.min(290, vw - 40), h: 200 });
+      else if (vw < 640) setSize({ w: Math.min(360, vw - 40), h: 240 });
+      else if (vw < 900) setSize({ w: 420, h: 270 });
+      else setSize({ w: 480, h: 300 });
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  return size;
+}
 
 const softSkillsItems = [
   {
@@ -72,6 +96,7 @@ function SoftSkillCard(item) {
 }
 
 export default function SoftSkillsCardStack() {
+  const { w, h } = useCardSize();
   return (
     <div className="softskills-cardstack-section">
       <p className="softskills-label">Soft Skills</p>
@@ -79,8 +104,8 @@ export default function SoftSkillsCardStack() {
         items={softSkillsItems}
         initialIndex={0}
         maxVisible={7}
-        cardWidth={480}
-        cardHeight={300}
+        cardWidth={w}
+        cardHeight={h}
         overlap={0.48}
         spreadDeg={48}
         perspectivePx={1100}
