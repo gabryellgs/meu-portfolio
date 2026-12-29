@@ -66,6 +66,12 @@ strong { color: var(--text); font-weight: 600; }
 /* ─── CUSTOM CURSOR ───────────────────────────────────────── */
 .custom-cursor { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; }
 
+/* Hide custom cursor on touch devices */
+@media (hover: none) {
+  .custom-cursor { display: none !important; }
+  body { cursor: auto !important; }
+}
+
 .cursor-dot {
   width: 8px; height: 8px;
   background: var(--primary); border-radius: 50%;
@@ -238,17 +244,43 @@ strong { color: var(--text); font-weight: 600; }
   opacity: 1; transform: scale(1.05) rotate(-5deg);
 }
 
+/* ── Header responsive adjustments (after base rules so the cascade wins) ── */
+@media (max-width: 640px) {
+  .menu-pill { top: 0.85rem; right: 0.85rem; width: 90px; height: 38px; font-size: 0.68rem; }
+  .nav-dropdown { top: 0.85rem; right: 0.85rem; width: 90px; height: 38px; }
+  .nav-dropdown.open { width: min(260px, 85vw); height: auto; min-height: 380px; border-radius: 20px; }
+  .nav-dropdown-inner { padding: 3.5rem 1.25rem 1rem 1.25rem; }
+  .nav-dropdown-item { font-size: clamp(1.3rem, 6vw, 1.8rem); }
+  .nav-dropdown-footer { margin-top: auto; }
+}
+
+/* Ultra-small screens (360px - iPhone SE, small foldables) */
+@media (max-width: 360px) {
+  .menu-pill { top: 0.75rem; right: 0.75rem; width: 78px; height: 32px; font-size: 0.6rem; }
+  .nav-dropdown-item { font-size: clamp(1.1rem, 5vw, 1.5rem); }
+  .nav-dropdown-socials { gap: 1.25rem; }
+  .nav-dropdown-socials a { font-size: 0.75rem; }
+}
+
+/* Large desktop screens (1400px+) */
+@media (min-width: 1400px) {
+  .nav-dropdown.open { width: min(320px, 32vw); }
+  .nav-dropdown-item { font-size: clamp(1.5rem, 3vw, 1.9rem); }
+}
+
 /* ─── HERO ────────────────────────────────────────────────── */
 .hero {
-  min-height: 100svh; display: flex; flex-direction: column; 
+  min-height: 100svh; display: flex; flex-direction: column;
   justify-content: center; align-items: center;
   padding-top: var(--nav-h); position: relative; z-index: 2; overflow: hidden;
 }
 
 /* Geometric corner deco */
 .hero-geo-deco {
-  position: absolute; top: 80px; left: 5rem;
+  position: absolute; top: clamp(60px, 4vw, 80px); left: clamp(1rem, 3vw, 5rem);
   pointer-events: none; opacity: 0.7;
+  width: clamp(120px, 4vw, 156px);
+  height: clamp(40px, 2.5vw, 63px);
 }
 
 .hero-inner {
@@ -323,12 +355,13 @@ strong { color: var(--text); font-weight: 600; }
 /* ─ Text (right side) ─ */
 .hero-text-side {
   display: flex; flex-direction: column; justify-content: center;
+  text-align: left;
 }
 
 /* "Hello World!" animated */
 .hero-hello-wrap {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-size: clamp(1.8rem, 3.5vw, 3.8rem);
   font-weight: 700; letter-spacing: -0.04em;
   color: var(--text);
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25em;
@@ -551,6 +584,11 @@ strong { color: var(--text); font-weight: 600; }
   transition: transform 0.65s cubic-bezier(0.76,0,0.24,1);
 }
 .about-tagline .word-inner.visible { transform: translateY(0); }
+
+@media (max-width: 760px) {
+  .about-sticky-wrap { min-height: auto; }
+  .about-sticky { position: relative; min-height: 100svh; justify-content: flex-start; }
+}
 
 .about-sub-text {
   font-size: 1rem; line-height: 1.7;
@@ -1760,6 +1798,7 @@ strong { color: var(--text); font-weight: 600; }
   .hero-text-side { order: 2; align-items: center; }
   .hero-desc, .hero-cta, .hero-socials { max-width: 100%; justify-content: center; }
   .polygon-container { width: min(220px,65vw); }
+  .hero-geo-deco { left: 1rem; top: 60px; }
   .about-grid { grid-template-columns: 1fr; }
   .services-grid { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
@@ -1777,6 +1816,9 @@ strong { color: var(--text); font-weight: 600; }
   .footer-bottom { justify-content: center; flex-direction: column; gap: .65rem; text-align: center; }
   .footer-bottom p { margin: 0; }
   .about-stats-row { grid-template-columns: 1fr; gap: 1.5rem; }
+  .stats-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .timeline-card { padding: 1.2rem; }
+  .tl-item { gap: 12px; padding: 0.65rem 0.9rem; }
 }
 @media (max-width: 480px) {
   .projects-grid { grid-template-columns: 1fr; }
@@ -1785,4 +1827,47 @@ strong { color: var(--text); font-weight: 600; }
   .footer-grid { gap: 2rem; }
   .footer-tagline { font-size: .86rem; }
   .footer-bottom { font-size: .74rem; }
+  .contact-big-title { font-size: clamp(2rem, 8vw, 3rem); }
+  .contact-links { gap: 0.75rem; }
+  .contact-link { min-height: 110px; padding: 1rem; }
+}
+
+/* Ultra-small screens (360px - iPhone SE, small foldables) */
+@media (max-width: 360px) {
+  .hero-geo-deco { width: 80px; height: 80px; }
+  .polygon-container { width: min(180px, 55vw); }
+  .hero-hello-wrap { font-size: clamp(1.4rem, 4vw, 2.2rem); }
+  .hero-name-line { font-size: clamp(1.4rem, 3.5vw, 2rem); }
+  .hero-desc { font-size: 0.9rem; }
+  .social-btn { width: 32px; height: 32px; border-radius: 8px; }
+  .social-btn svg { width: 16px; height: 16px; }
+  .about-tagline { font-size: 1.4rem; }
+  .sec-title { font-size: clamp(1.5rem, 4vw, 2rem); }
+  .sec-desc { font-size: 0.95rem; }
+  .contact-big-title { font-size: clamp(1.6rem, 7vw, 2.5rem); }
+  .contact-link { min-height: 95px; padding: 0.85rem; }
+  .contact-link-name { font-size: 0.9rem; }
+  .contact-link-handle { font-size: 0.72rem; }
+  .proj-card-title { font-size: clamp(0.85rem, 2.2vw, 1rem); }
+  .proj-card-desc { font-size: 0.75rem; }
+  .proj-tech { padding: 3px 8px; font-size: 0.6rem; }
+  .service-card-content { padding: 1rem; }
+  .service-tag { font-size: 0.62rem; padding: 3px 8px; }
+}
+
+/* Large desktop screens (1400px, 1600px) */
+@media (min-width: 1400px) {
+  .hero-inner { gap: 3.5rem; }
+  .hero-text-side { max-width: 650px; }
+  .hero-name-line { font-size: clamp(2.2rem, 2.8vw, 3.2rem); }
+  .hero-hello-wrap { font-size: clamp(1.9rem, 2.5vw, 3rem); }
+}
+@media (min-width: 1600px) {
+  .hero-inner { gap: 4rem; }
+  .hero-text-side { max-width: 700px; }
+  .portfolio-section { padding: 6rem 5%; }
+  .about-section { padding: 6rem 5%; }
+  .services-section { padding: 6rem 5%; }
+  .projects-section { padding: 6rem 5%; }
+  .contact-section { padding: 6rem 5%; }
 }

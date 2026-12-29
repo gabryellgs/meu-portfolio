@@ -2,27 +2,23 @@ import { useEffect, useState } from 'react';
 import { CardStack } from './ui/card-stack';
 import { GlassBlogCard } from './ui/glass-blog-card-shadcnui';
 
-function useCardSize() {
-  const [size, setSize] = useState(() => {
-    if (typeof window === 'undefined') return { w: 480, h: 300 };
+function useCardConfig() {
+  const calc = () => {
+    if (typeof window === 'undefined') return { w: 480, h: 300, maxVisible: 7, spreadDeg: 48, overlap: 0.48, depthPx: 140, tiltXDeg: 12 };
     const vw = window.innerWidth;
-    if (vw < 420) return { w: Math.min(290, vw - 40), h: 200 };
-    if (vw < 640) return { w: Math.min(360, vw - 40), h: 240 };
-    if (vw < 900) return { w: 420, h: 270 };
-    return { w: 480, h: 300 };
-  });
+    if (vw < 360) return { w: Math.min(240, vw - 24), h: 165, maxVisible: 3, spreadDeg: 18, overlap: 0.68, depthPx: 45, tiltXDeg: 4 };
+    if (vw < 420) return { w: Math.min(290, vw - 40), h: 200, maxVisible: 3, spreadDeg: 22, overlap: 0.62, depthPx: 60, tiltXDeg: 6 };
+    if (vw < 640) return { w: Math.min(360, vw - 40), h: 240, maxVisible: 5, spreadDeg: 30, overlap: 0.55, depthPx: 80, tiltXDeg: 8 };
+    if (vw < 900) return { w: 420, h: 270, maxVisible: 5, spreadDeg: 40, overlap: 0.5, depthPx: 110, tiltXDeg: 10 };
+    return { w: 480, h: 300, maxVisible: 7, spreadDeg: 48, overlap: 0.48, depthPx: 140, tiltXDeg: 12 };
+  };
+  const [cfg, setCfg] = useState(calc);
   useEffect(() => {
-    const onResize = () => {
-      const vw = window.innerWidth;
-      if (vw < 420) setSize({ w: Math.min(290, vw - 40), h: 200 });
-      else if (vw < 640) setSize({ w: Math.min(360, vw - 40), h: 240 });
-      else if (vw < 900) setSize({ w: 420, h: 270 });
-      else setSize({ w: 480, h: 300 });
-    };
+    const onResize = () => setCfg(calc());
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
-  return size;
+  return cfg;
 }
 
 const softSkillsItems = [
@@ -96,21 +92,21 @@ function SoftSkillCard(item) {
 }
 
 export default function SoftSkillsCardStack() {
-  const { w, h } = useCardSize();
+  const cfg = useCardConfig();
   return (
     <div className="softskills-cardstack-section">
       <p className="softskills-label">Soft Skills</p>
       <CardStack
         items={softSkillsItems}
         initialIndex={0}
-        maxVisible={7}
-        cardWidth={w}
-        cardHeight={h}
-        overlap={0.48}
-        spreadDeg={48}
+        maxVisible={cfg.maxVisible}
+        cardWidth={cfg.w}
+        cardHeight={cfg.h}
+        overlap={cfg.overlap}
+        spreadDeg={cfg.spreadDeg}
         perspectivePx={1100}
-        depthPx={140}
-        tiltXDeg={12}
+        depthPx={cfg.depthPx}
+        tiltXDeg={cfg.tiltXDeg}
         activeLiftPx={22}
         activeScale={1.03}
         inactiveScale={0.94}
