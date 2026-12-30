@@ -32,8 +32,8 @@ export function GlassBlogCard({
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
-      <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3 sm:p-4">
-        <div className="flex flex-wrap gap-2">
+      <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2.5 sm:p-4">
+        <div className="flex flex-wrap gap-1.5 sm:gap-2">
           {tags.map((tag) => (
             <span
               key={tag}
@@ -46,10 +46,10 @@ export function GlassBlogCard({
       </div>
 
       <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5 text-white">
-        <h3 className="text-base sm:text-lg font-bold leading-tight tracking-tight text-zinc-100">
+        <h3 className="text-sm sm:text-lg font-bold leading-tight tracking-tight text-zinc-100">
           {title}
         </h3>
-        <p className="mt-2 line-clamp-2 text-[13px] sm:text-sm leading-relaxed text-zinc-400">
+        <p className="mt-1 sm:mt-2 line-clamp-2 text-xs sm:text-sm leading-relaxed text-zinc-300 sm:text-zinc-400">
           {excerpt}
         </p>
       </div>

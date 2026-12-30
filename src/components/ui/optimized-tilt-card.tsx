@@ -19,10 +19,10 @@ export default function OptimizedTiltCard({ children, className }: OptimizedTilt
     const safe: <T extends Function>(fn: T) => T = contextSafe ?? ((fn) => fn);
     const glare = card.querySelector<HTMLElement>('.service-card-glare');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let touchHeld = false;
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     const handleMove = safe((event: PointerEvent) => {
-      if (reduceMotion || (event.pointerType === 'touch' && !touchHeld)) return;
+      if (reduceMotion || !canHover || event.pointerType !== 'mouse') return;
 
       const rect = card.getBoundingClientRect();
       const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
@@ -43,7 +43,6 @@ export default function OptimizedTiltCard({ children, className }: OptimizedTilt
     });
 
     const reset = safe(() => {
-      touchHeld = false;
       gsap.to(card, {
         rotationX: 0,
         rotationY: 0,
@@ -59,32 +58,17 @@ export default function OptimizedTiltCard({ children, className }: OptimizedTilt
     const handleEnter = (event: PointerEvent) => {
       if (event.pointerType === 'mouse') handleMove(event);
     };
-    const handleDown = (event: PointerEvent) => {
-      if (event.pointerType !== 'touch') return;
-      touchHeld = true;
-      card.setPointerCapture(event.pointerId);
-      handleMove(event);
-    };
-    const handleUp = (event: PointerEvent) => {
-      if (event.pointerType === 'touch') reset();
-    };
     const handleLeave = (event: PointerEvent) => {
       if (event.pointerType === 'mouse') reset();
     };
 
     card.addEventListener('pointerenter', handleEnter);
     card.addEventListener('pointermove', handleMove);
-    card.addEventListener('pointerdown', handleDown);
-    card.addEventListener('pointerup', handleUp);
-    card.addEventListener('pointercancel', reset);
     card.addEventListener('pointerleave', handleLeave);
 
     return () => {
       card.removeEventListener('pointerenter', handleEnter);
       card.removeEventListener('pointermove', handleMove);
-      card.removeEventListener('pointerdown', handleDown);
-      card.removeEventListener('pointerup', handleUp);
-      card.removeEventListener('pointercancel', reset);
       card.removeEventListener('pointerleave', handleLeave);
     };
   }, { scope: cardRef });

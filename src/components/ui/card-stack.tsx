@@ -199,8 +199,8 @@ export function CardStack<T extends CardStackItem>({
     >
       {/* Stage */}
       <div
-        className="relative w-full"
-        style={{ height: Math.max(380, cardHeight + 80) }}
+        className="relative w-full outline-none"
+        style={{ height: Math.max(cardHeight + 70, 250) }}
         tabIndex={0}
         onKeyDown={onKeyDown}
       >
@@ -279,6 +279,7 @@ export function CardStack<T extends CardStackItem>({
                     height: cardHeight,
                     zIndex,
                     transformStyle: "preserve-3d",
+                    touchAction: isActive ? "pan-y" : "auto",
                   }}
                   initial={
                     reduceMotion
@@ -330,16 +331,26 @@ export function CardStack<T extends CardStackItem>({
       {/* Dots navigation centered at bottom */}
       {showDots ? (
         <div className="mt-6 flex items-center justify-center gap-3">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-0.5">
             {items.map((it, idx) => {
               const on = idx === active;
               return (
                 <button
                   key={it.id}
+                  type="button"
                   onClick={() => setActive(idx)}
-                  className={cn("h-2 w-2 rounded-full transition", on ? "bg-foreground" : "bg-foreground/30 hover:bg-foreground/50")}
+                  className="flex h-8 w-6 items-center justify-center bg-transparent border-0 cursor-pointer p-0"
                   aria-label={`Go to ${it.title}`}
-                />
+                >
+                  <span
+                    className={cn(
+                      "block h-2 rounded-full transition-all",
+                      on
+                        ? "w-5 bg-foreground"
+                        : "w-2 bg-foreground/30 hover:bg-foreground/50",
+                    )}
+                  />
+                </button>
               );
             })}
           </div>

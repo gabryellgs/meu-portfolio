@@ -67,7 +67,7 @@ export default function Loader() {
         flexDirection: 'column', gap: '1.5rem',
       }}>
 
-        <svg width="240" height="240" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width="240" height="240" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: 'min(240px, 65vw)', height: 'auto' }}>
           <defs>
             {/* Glow dourado */}
             <filter id="gold-glow" x="-50%" y="-50%" width="200%" height="200%">

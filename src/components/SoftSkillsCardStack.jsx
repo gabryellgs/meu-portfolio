@@ -6,10 +6,11 @@ function useCardConfig() {
   const calc = () => {
     if (typeof window === 'undefined') return { w: 480, h: 300, maxVisible: 7, spreadDeg: 48, overlap: 0.48, depthPx: 140, tiltXDeg: 12 };
     const vw = window.innerWidth;
-    if (vw < 360) return { w: Math.min(240, vw - 24), h: 165, maxVisible: 3, spreadDeg: 18, overlap: 0.68, depthPx: 45, tiltXDeg: 4 };
-    if (vw < 420) return { w: Math.min(290, vw - 40), h: 200, maxVisible: 3, spreadDeg: 22, overlap: 0.62, depthPx: 60, tiltXDeg: 6 };
-    if (vw < 640) return { w: Math.min(360, vw - 40), h: 240, maxVisible: 5, spreadDeg: 30, overlap: 0.55, depthPx: 80, tiltXDeg: 8 };
-    if (vw < 900) return { w: 420, h: 270, maxVisible: 5, spreadDeg: 40, overlap: 0.5, depthPx: 110, tiltXDeg: 10 };
+    if (vw < 360) return { w: Math.max(210, vw - 44), h: 175, maxVisible: 3, spreadDeg: 14, overlap: 0.72, depthPx: 40, tiltXDeg: 4 };
+    if (vw < 480) return { w: Math.min(280, vw - 56), h: 205, maxVisible: 3, spreadDeg: 18, overlap: 0.66, depthPx: 55, tiltXDeg: 6 };
+    if (vw < 640) return { w: Math.min(340, vw - 64), h: 235, maxVisible: 5, spreadDeg: 26, overlap: 0.58, depthPx: 75, tiltXDeg: 8 };
+    if (vw < 900) return { w: Math.min(400, vw - 120), h: 260, maxVisible: 5, spreadDeg: 34, overlap: 0.54, depthPx: 100, tiltXDeg: 10 };
+    if (vw < 1200) return { w: 420, h: 275, maxVisible: 5, spreadDeg: 40, overlap: 0.5, depthPx: 120, tiltXDeg: 10 };
     return { w: 480, h: 300, maxVisible: 7, spreadDeg: 48, overlap: 0.48, depthPx: 140, tiltXDeg: 12 };
   };
   const [cfg, setCfg] = useState(calc);
