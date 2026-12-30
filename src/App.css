@@ -631,11 +631,12 @@ strong { color: var(--text); font-weight: 600; }
 .about-tagline .word-inner.visible { transform: translateY(0); }
 
 @media (max-width: 768px) {
-  .about-sticky-wrap { min-height: auto; }
+  .about-sticky-wrap { min-height: auto; overflow: hidden; }
   .about-sticky {
     position: relative;
     min-height: auto;
     justify-content: center;
+    overflow: hidden;
     padding: clamp(4.5rem, 12vw, 6rem) clamp(1rem, 4vw, 2rem) clamp(3.5rem, 10vw, 5rem);
   }
 }
@@ -789,7 +790,7 @@ strong { color: var(--text); font-weight: 600; }
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
   padding-bottom: 0.75rem;
 }
 
